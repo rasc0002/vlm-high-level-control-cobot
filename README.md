@@ -99,14 +99,39 @@ Do these steps once. All commands run inside the **WSL2 Ubuntu** terminal unless
 
 ### 4.1 Create the workspace and clone the repo
 
+> **All commands in this section run inside the WSL2 Ubuntu terminal**, not Windows PowerShell.
+> The `~` (home) in these paths refers to your **WSL Ubuntu** home (e.g. `/home/<your-user>/`),
+> accessible from Windows Explorer as `\\wsl$\Ubuntu\home\<your-user>\...`.
+
 ```bash
 mkdir -p ~/thesis_ws/src
 cd ~/thesis_ws/src
 git clone <your-repo-url> vlm_bridge
 ```
 
-This puts the package at `~/thesis_ws/src/vlm_bridge/`. The calibration file is copied to its
-runtime location in Section 4.7.
+The trailing `vlm_bridge` is **required** — it forces the cloned folder to be named `vlm_bridge`
+regardless of the repository name on GitHub. Without it, you'd get a folder named after the
+GitHub repo (e.g. `vlm-high-level-control-cobot/`) and the package path would not match what
+the code expects.
+
+After cloning, you should have **two `vlm_bridge` folders nested** — that is correct and
+intentional:
+
+```
+~/thesis_ws/src/vlm_bridge/          ← the ROS2 package (setup.py, package.xml, README, etc.)
+└── vlm_bridge/                      ← the Python module (main.py, pipeline.py, etc.)
+```
+
+Verify with:
+
+```bash
+ls ~/thesis_ws/src/vlm_bridge
+# expected: README.md  requirements.txt  setup.py  setup.cfg  package.xml
+#           CMakeLists.txt  .gitignore  config  calibration  resource  test  vlm_bridge
+```
+
+If you see those files (including the inner `vlm_bridge` folder), you're set. The calibration
+file is copied to its runtime location in Section 4.7.
 
 ### 4.2 Force CycloneDDS (avoids WSL deadlocks)
 
