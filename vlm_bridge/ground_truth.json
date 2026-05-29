@@ -1,0 +1,8 @@
+{
+  "task_type": 2,
+  "objects": [
+    {"color": "red",   "condition": "good",      "defect_type": null,             "target": "red container"},
+    {"color": "blue", "condition": "defective",   "defect_type": "missing_top_arc",     "target": "reject container"},
+    {"color": "green",  "condition": "defective", "defect_type": "wrong_color",            "target": "reject container"}
+  ]
+}

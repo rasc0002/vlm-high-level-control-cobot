@@ -1,0 +1,30 @@
+# ROS2/Colcon
+build/
+install/
+log/
+COLCON_IGNORE
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+env/
+.venv/
+
+# Data/large files
+data/
+*.bag
+calibration/*
+!calibration/T_ee_cam.npy
+models/
+logs/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# OS
+*.log
